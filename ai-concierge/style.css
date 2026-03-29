@@ -1,0 +1,122 @@
+/* Custom Animations and Styles */
+
+body {
+  background-color: #fbfbfb;
+  background-image: 
+    radial-gradient(at 10% 20%, hsla(355, 80%, 95%, 1) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsla(0, 0%, 100%, 1) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(355, 60%, 97%, 1) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, hsla(355, 40%, 96%, 1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(0, 0%, 100%, 1) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, hsla(355, 70%, 94%, 1) 0px, transparent 50%),
+    radial-gradient(at 0% 0%, hsla(0, 0%, 100%, 1) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.02);
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.glass-footer {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.glass-bubble-user {
+  background: rgba(237, 28, 36, 0.85); /* ET Red slightly transparent */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px 0 rgba(237, 28, 36, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-bubble-model {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.02);
+}
+
+/* Hide scrollbar for a cleaner look but keep functionality */
+#chat-container::-webkit-scrollbar, .overflow-y-auto::-webkit-scrollbar {
+  width: 4px;
+}
+#chat-container::-webkit-scrollbar-track, .overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+#chat-container::-webkit-scrollbar-thumb, .overflow-y-auto::-webkit-scrollbar-thumb {
+  background-color: rgba(200, 200, 200, 0.5);
+  border-radius: 10px;
+}
+
+/* Typing dot animation */
+.typing-dot {
+  width: 3px;
+  height: 3px;
+  background-color: #9ca3af;
+  border-radius: 50%;
+  display: inline-block;
+  animation: typing-bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing-bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* Message entry animation */
+.message-enter {
+  animation: slide-up-fade 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@keyframes slide-up-fade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mic pulse animation for active recording */
+.mic-active {
+  color: #ef4444 !important;
+  animation: pulse-ring 2s infinite;
+  background-color: rgba(254, 226, 226, 0.7) !important;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Transitions */
+.show-overlay {
+  display: flex !important;
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+}
+
+/* Markdown prose styling */
+.prose p { margin-bottom: 0.4rem; }
+.prose ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.4rem; }
+.prose strong { font-weight: 600; color: #1f2937; }

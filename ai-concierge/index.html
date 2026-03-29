@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Path Pilot - AI Concierge</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              400: '#f87171',
+              500: '#ed1c24', /* ET Red */
+              600: '#d11a20',
+              700: '#b91c1c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-gray-800 font-sans h-screen flex flex-col justify-center items-center overflow-hidden w-full">
+
+  <!-- API Key Modal / Setup -->
+  <div id="setup-container" class="fixed inset-0 z-50 flex items-center justify-center transition-opacity duration-500 bg-white/30 backdrop-blur-sm p-4">
+    <div class="glass-panel p-8 rounded-3xl w-full max-w-sm text-center transform transition-transform duration-500 scale-100" id="setup-card">
+      <div class="w-16 h-16 rounded-[1.25rem] mx-auto mb-5 overflow-hidden shadow-sm border border-white/50 relative bg-brand-50">
+        <img src="icon.png" class="absolute w-[8rem] h-[8rem] max-w-none top-[-2%] right-[-2%]" alt="Path Pilot">
+      </div>
+      <h1 class="text-xl font-bold mb-1 text-gray-900 tracking-tight">Path Pilot</h1>
+      <p class="text-gray-500 mb-6 text-xs uppercase tracking-widest">AI Concierge Demo</p>
+      
+      <div class="space-y-3">
+        <input type="password" id="api-key-input" placeholder="Enter Gemini API Key" 
+          class="w-full px-4 py-2.5 bg-white/60 border border-white/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white/80 transition-all text-sm placeholder-gray-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+        <button id="start-btn" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-medium py-2.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm">
+          Start Conversation
+        </button>
+      </div>
+      <p class="text-[10px] text-gray-400 mt-5">Key stored locally. For demo purposes only.</p>
+    </div>
+  </div>
+
+  <!-- Main App UI -->
+  <div id="app-container" class="flex flex-col w-full max-w-2xl h-[92vh] max-h-[850px] mx-auto rounded-3xl shadow-2xl relative opacity-0 invisible transition-opacity duration-1000 glass-panel overflow-hidden">
+    
+    <!-- Header -->
+    <header class="glass-header px-5 py-3.5 flex items-center justify-between z-10 shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl overflow-hidden relative shrink-0 shadow-sm border border-white/50">
+          <img src="icon.png" class="absolute w-[5rem] h-[5rem] max-w-none top-[-2%] right-[-2%]" alt="Path Pilot">
+        </div>
+        <div>
+          <h2 class="font-bold text-gray-800 text-[15px] leading-tight tracking-tight">Path Pilot</h2>
+          <p class="text-[10px] text-brand-600 font-medium tracking-wide uppercase">AI Concierge</p>
+        </div>
+      </div>
+      <button id="restart-btn" class="text-gray-400 hover:text-gray-700 transition-colors p-2 rounded-full hover:bg-black/5" title="Restart Conversation">
+        <i class="fa-solid fa-arrow-rotate-right text-sm"></i>
+      </button>
+    </header>
+
+    <!-- Chat Area -->
+    <main id="chat-container" class="flex-1 overflow-y-auto p-5 space-y-5 bg-transparent scroll-smooth">
+      <!-- Welcome Message (Injected via JS) -->
+    </main>
+
+    <!-- Final Output Overlay (Hidden initially) -->
+    <div id="result-overlay" class="absolute inset-0 bg-white/80 backdrop-blur-xl z-40 hidden flex-col transition-all duration-500 transform translate-y-full opacity-0">
+      <div class="flex justify-between items-center px-6 py-4 border-b border-black/5 shrink-0">
+        <h2 class="text-lg font-semibold text-gray-800 tracking-tight"><i class="fa-solid fa-clipboard-check text-brand-500 mr-2"></i> Your Blueprint</h2>
+        <button id="close-result-btn" class="text-gray-400 hover:text-gray-700 p-2 rounded-full hover:bg-black/5 transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="flex-1 overflow-auto p-6 scroll-smooth">
+        <div class="max-w-xl mx-auto space-y-6" id="result-content">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <footer class="glass-footer p-3 z-10 transition-all duration-300 relative shrink-0" id="input-footer">
+      
+      <!-- Typing indicator indicator -->
+      <div id="typing-indicator" class="absolute -top-7 left-5 hidden items-center space-x-1 bg-white/70 backdrop-blur-md px-3 py-1.5 rounded-t-lg border-t border-l border-r border-white/80 text-[10px] text-gray-500 shadow-sm">
+        <span>Path Pilot is typing</span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      </div>
+
+      <div class="flex items-end gap-2 bg-white/50 backdrop-blur-sm rounded-2xl p-1.5 border border-white/80 focus-within:border-brand-300 focus-within:bg-white/70 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+        
+        <button id="mic-btn" class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-xl text-gray-500 hover:bg-black/5 hover:text-brand-600 transition-all focus:outline-none shrink-0">
+          <i class="fa-solid fa-microphone text-sm"></i>
+        </button>
+        
+        <textarea id="message-input" rows="1" class="w-full bg-transparent resize-none py-2.5 px-2 focus:outline-none text-gray-700 text-sm max-h-24 placeholder-gray-400 leading-relaxed" placeholder="Type your message..."></textarea>
+        
+        <button id="send-btn" class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-xl bg-brand-600 hover:bg-brand-500 text-white transition-all transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:bg-gray-300 focus:outline-none shrink-0 shadow-sm">
+          <i class="fa-solid fa-arrow-up text-sm"></i>
+        </button>
+      </div>
+      <div class="text-center mt-2 hidden absolute bottom-16 left-0 right-0" id="voice-status">
+        <span class="text-[10px] font-medium bg-red-100/90 text-red-600 px-3 py-1.5 rounded-full animate-pulse flex items-center justify-center w-fit mx-auto gap-1.5 shadow-sm backdrop-blur-sm border border-red-200/50">
+          <i class="fa-solid fa-microphone-lines"></i> Listening...
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
