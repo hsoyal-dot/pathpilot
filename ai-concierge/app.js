@@ -23,6 +23,7 @@ const voiceStatus = document.getElementById("voice-status");
 const resultOverlay = document.getElementById("result-overlay");
 const resultContent = document.getElementById("result-content");
 const closeResultBtn = document.getElementById("close-result-btn");
+const viewSavedBtn = document.getElementById("view-saved-btn");
 
 // System Prompt
 const SYSTEM_PROMPT = `You are 'Path Pilot', a friendly, concise, and futuristic AI concierge for the Economic Times. 
@@ -78,6 +79,18 @@ document.addEventListener("DOMContentLoaded", () => {
     restartBtn.addEventListener("click", resetConversation);
     closeResultBtn.addEventListener("click", () => {
         resultOverlay.classList.remove("show-overlay");
+    });
+
+    const saved = localStorage.getItem("pathpilot_blueprint");
+    if (saved) {
+        viewSavedBtn.classList.remove("hidden");
+    }
+
+    viewSavedBtn.addEventListener("click", () => {
+        try {
+            const data = JSON.parse(localStorage.getItem("pathpilot_blueprint"));
+            if (data) renderFinalOutput(data);
+        } catch(e) { console.error("Could not load saved blueprint", e); }
     });
 });
 
@@ -237,6 +250,9 @@ function extractJSONData(str) {
 
 function handleFinalJSON(data) {
     try {
+        localStorage.setItem("pathpilot_blueprint", JSON.stringify(data));
+        viewSavedBtn.classList.remove("hidden");
+
         conversationHistory.push({ role: "model", parts: [{ text: "Here is your recommended path!" }] });
         appendMessage("model", "I've gathered everything I need. Generating your personalized path! 🚀");
         speakText("I've gathered everything I need. Generating your personalized path!");

@@ -69,9 +69,14 @@
           <p class="text-[10px] text-brand-600 font-medium tracking-wide uppercase">AI Concierge</p>
         </div>
       </div>
-      <button id="restart-btn" class="text-gray-400 hover:text-gray-700 transition-colors p-2 rounded-full hover:bg-black/5" title="Restart Conversation">
-        <i class="fa-solid fa-arrow-rotate-right text-sm"></i>
-      </button>
+      <div class="flex items-center gap-2">
+        <button id="view-saved-btn" class="hidden text-brand-600 bg-brand-50 hover:bg-brand-100 transition-colors px-3 py-1.5 rounded-lg font-medium text-[11px] uppercase tracking-wider border border-brand-200/50" title="View Saved Blueprint">
+          <i class="fa-solid fa-bookmark mr-1"></i> Saved
+        </button>
+        <button id="restart-btn" class="text-gray-400 hover:text-gray-700 transition-colors p-2 rounded-full hover:bg-black/5" title="Restart Conversation">
+          <i class="fa-solid fa-arrow-rotate-right text-sm"></i>
+        </button>
+      </div>
     </header>
 
     <!-- Chat Area -->
